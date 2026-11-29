@@ -5,10 +5,10 @@ from kickbase_api.league import get_league_id
 from kickbase_api.user import login
 from features.notifier import send_mail
 from features.predictions.data_handler import (
-create_player_data_table,
-check_if_data_reload_needed,
-save_player_data_to_db,
-load_player_data_from_db,
+    create_player_data_table,
+    check_if_data_reload_needed,
+    save_player_data_to_db,
+    load_player_data_from_db,
 )
 from features.budgets import calc_manager_budgets
 from IPython.display import display
@@ -16,7 +16,7 @@ from dotenv import load_dotenv
 import os, pandas as pd
 
 # Load environment variables from .env file
-load_dotenv() 
+load_dotenv()
 
 # ----------------- Notes & TODOs -----------------
 
@@ -34,10 +34,10 @@ last_pfm_values = 50    # in matchdays, max idk
 
 # which features to use for training and prediction
 features = [
-"p", "mv", "days_to_next", 
-"mv_change_1d", "mv_trend_1d", 
-"mv_change_3d", "mv_vol_3d",
-"mv_trend_7d", "market_divergence"
+    "p", "mv", "days_to_next",
+    "mv_change_1d", "mv_trend_1d",
+    "mv_change_3d", "mv_vol_3d",
+    "mv_trend_7d", "market_divergence"
 ]
 
 # what column to learn and predict on
@@ -56,7 +56,7 @@ pd.set_option("display.width", 1000)
 
 competition_ids = [1]                   # 1 = Bundesliga, 2 = 2. Bundesliga, 3 = La Liga
 
-league_name = "Hepa 2.0"  # Name of your league, must be exact match, can be done via env or hardcoded
+league_name = "Hepa 2.0"                # Name of your league, must be exact match, can be done via env or hardcoded
 start_budget = 80_000_000               # Starting budget of your league, used to calculate current budgets of other managers
 league_start_date = "2026-11-10"        # Start date of your league, used to filter activities, format: YYYY-MM-DD
 email = os.getenv("EMAIL_USER")         # Email to send recommendations to, can be the same as EMAIL_USER or different
@@ -64,8 +64,8 @@ email = os.getenv("EMAIL_USER")         # Email to send recommendations to, can 
 # ---------------------------------------------------
 
 # Load environment variables and login to kickbase
-USERNAME = os.getenv("KICK_USER") # DO NOT CHANGE THIS, YOU MUST SET THOSE IN GITHUB SECRETS OR A .env FILE
-PASSWORD = os.getenv("KICK_PASS") # DO NOT CHANGE THIS, YOU MUST SET THOSE IN GITHUB SECRETS OR A .env FILE
+USERNAME = os.getenv("KICK_USER")  # DO NOT CHANGE THIS, YOU MUST SET THOSE IN GITHUB SECRETS OR A .env FILE
+PASSWORD = os.getenv("KICK_PASS")  # DO NOT CHANGE THIS, YOU MUST SET THOSE IN GITHUB SECRETS OR A .env FILE
 token = login(USERNAME, PASSWORD)
 print("\nLogged in to Kickbase.")
 
@@ -84,7 +84,7 @@ save_player_data_to_db(token, competition_ids, last_mv_values, last_pfm_values, 
 player_df = load_player_data_from_db()
 print("\nData loaded from database.")
 
-# Preprocess the data and spit the data
+# Preprocess the data and split the data
 proc_player_df, today_df = preprocess_player_data(player_df)
 X_train, X_test, y_train, y_test = split_data(proc_player_df, features, target)
 print("\nData preprocessed.")
@@ -108,5 +108,4 @@ print("\n=== Squad Recommendations ===")
 display(squad_recommendations_df)
 
 # Send email with recommendations
-send_mail(manager_budgets_df, market_recommendations_df, squad_recommendations_df, email)
 send_mail(manager_budgets_df, market_recommendations_df, squad_recommendations_df, email)
